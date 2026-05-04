@@ -1,0 +1,139 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: nexus-staging-ingress
+  namespace: default
+  uid: 493e11a1-96b1-4106-bc0d-4c2767e7ea30
+  resourceVersion: "37333380"
+  generation: 7
+  creationTimestamp: 2024-01-26T04:20:17Z
+  labels:
+    environment: staging
+  annotations:
+    alb.ingress.kubernetes.io/certificate-arn: arn:aws:acm:us-west-2:499231742659:certificate/e73294a7-8899-46ad-892c-870181edb1b8,
+      arn:aws:acm:us-west-2:499231742659:certificate/90196fad-735f-48ae-b775-244bbca998b2,
+      arn:aws:acm:us-west-2:499231742659:certificate/b94c138a-3315-4b95-87f2-68c581e70669
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP": 80}, {"HTTPS": 443}]'
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/ssl-policy: ELBSecurityPolicy-TLS-1-2-2017-01
+    alb.ingress.kubernetes.io/ssl-redirect: "443"
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"networking.k8s.io/v1","kind":"Ingress","metadata":{"annotations":{"alb.ingress.kubernetes.io/certificate-arn":"arn:aws:acm:us-west-2:499231742659:certificate/e73294a7-8899-46ad-892c-870181edb1b8, arn:aws:acm:us-west-2:499231742659:certificate/90196fad-735f-48ae-b775-244bbca998b2, arn:aws:acm:us-west-2:499231742659:certificate/b94c138a-3315-4b95-87f2-68c581e70669","alb.ingress.kubernetes.io/listen-ports":"[{\"HTTP\": 80}, {\"HTTPS\": 443}]","alb.ingress.kubernetes.io/scheme":"internet-facing","alb.ingress.kubernetes.io/ssl-policy":"ELBSecurityPolicy-TLS-1-2-2017-01","alb.ingress.kubernetes.io/ssl-redirect":"443"},"labels":{"environment":"staging"},"name":"nexus-staging-ingress","namespace":"default"},"spec":{"ingressClassName":"alb","rules":[{"host":"staging.nexus.broadlume.com","http":{"paths":[{"backend":{"service":{"name":"auth-service","port":{"number":8080}}},"path":"/auth","pathType":"Prefix"},{"backend":{"service":{"name":"timeline-service","port":{"number":8080}}},"path":"/timeline","pathType":"Prefix"},{"backend":{"service":{"name":"catalog-service","port":{"number":8080}}},"path":"/catalog","pathType":"Prefix"},{"backend":{"service":{"name":"nexus-service","port":{"number":8080}}},"path":"/","pathType":"Prefix"}]}},{"host":"insights-staging.nexus.broadlume.com","http":{"paths":[{"backend":{"service":{"name":"insights-service","port":{"number":8080}}},"path":"/","pathType":"Prefix"}]}},{"host":"staging.nexus.broadlu.me","http":{"paths":[{"backend":{"service":{"name":"auth-service","port":{"number":8080}}},"path":"/auth","pathType":"Prefix"},{"backend":{"service":{"name":"timeline-service","port":{"number":8080}}},"path":"/timeline","pathType":"Prefix"},{"backend":{"service":{"name":"nexus-service","port":{"number":8080}}},"path":"/","pathType":"Prefix"}]}},{"host":"nexus-staging.tryadhawk.com","http":{"paths":[{"backend":{"service":{"name":"auth-service","port":{"number":8080}}},"path":"/auth","pathType":"Prefix"},{"backend":{"service":{"name":"timeline-service","port":{"number":8080}}},"path":"/timeline","pathType":"Prefix"},{"backend":{"service":{"name":"nexus-service","port":{"number":8080}}},"path":"/","pathType":"Prefix"}]}},{"host":"staging.insights.broadlu.me","http":{"paths":[{"backend":{"service":{"name":"insights-service","port":{"number":8080}}},"path":"/","pathType":"Prefix"}]}},{"host":"insights-staging.tryadhawk.com","http":{"paths":[{"backend":{"service":{"name":"insights-service","port":{"number":8080}}},"path":"/","pathType":"Prefix"}]}}]}}
+  finalizers:
+    - ingress.k8s.aws/resources
+spec:
+  ingressClassName: alb
+  rules:
+    - host: staging.nexus.broadlume.com
+      http:
+        paths:
+          - path: /auth
+            pathType: Prefix
+            backend:
+              service:
+                name: auth-service
+                port:
+                  number: 8080
+          - path: /timeline
+            pathType: Prefix
+            backend:
+              service:
+                name: timeline-service
+                port:
+                  number: 8080
+          - path: /catalog
+            pathType: Prefix
+            backend:
+              service:
+                name: catalog-service
+                port:
+                  number: 8080
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: nexus-service
+                port:
+                  number: 8080
+    - host: insights-staging.nexus.broadlume.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: insights-service
+                port:
+                  number: 8080
+    - host: staging.nexus.broadlu.me
+      http:
+        paths:
+          - path: /auth
+            pathType: Prefix
+            backend:
+              service:
+                name: auth-service
+                port:
+                  number: 8080
+          - path: /timeline
+            pathType: Prefix
+            backend:
+              service:
+                name: timeline-service
+                port:
+                  number: 8080
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: nexus-service
+                port:
+                  number: 8080
+    - host: nexus-staging.tryadhawk.com
+      http:
+        paths:
+          - path: /auth
+            pathType: Prefix
+            backend:
+              service:
+                name: auth-service
+                port:
+                  number: 8080
+          - path: /timeline
+            pathType: Prefix
+            backend:
+              service:
+                name: timeline-service
+                port:
+                  number: 8080
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: nexus-service
+                port:
+                  number: 8080
+    - host: staging.insights.broadlu.me
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: insights-service
+                port:
+                  number: 8080
+    - host: insights-staging.tryadhawk.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: insights-service
+                port:
+                  number: 8080
+status:
+  loadBalancer:
+    ingress:
+      - hostname: k8s-default-nexussta-69cba59f45-1640167614.us-west-2.elb.amazonaws.com
